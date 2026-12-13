@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniSolve 9 | SDG 9 Campus Innovation & Infrastructure Hub</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        sdg9: {
+                            DEFAULT: '#FD6925',
+                            dark: '#E05313',
+                            light: '#FFF3ED',
+                            border: '#FFD4BF',
+                            muted: '#F97316'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom smooth scrollbars and subtle micro-animations */
+        body {
+            background-color: #F8FAFC;
+            color: #0F172A;
+            overflow-x: hidden;
+        }
+        .tab-indicator {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover {
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.08);
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-slide-up {
+            animation: slideUp 0.3s ease-out forwards;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-sdg9/20 selection:text-sdg9-dark">
+
+    <!-- Toast Notification Container (Replaces alert()) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap items-center justify-between h-auto py-3 md:h-20 md:py-0 gap-3">
+                
+                <!-- Brand & Official SDG 9 Emblem -->
+                <div class="flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-sdg9 text-white flex flex-col items-center justify-center shadow-md shadow-sdg9/25 shrink-0 select-none">
+                        <span class="font-display font-extrabold text-lg leading-none">9</span>
+                        <span class="text-[7px] font-bold tracking-wider uppercase mt-0.5">SDG</span>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h1 class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-slate-900">
+                                UniSolve <span class="text-sdg9">9</span>
+                            </h1>
+                            <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sdg9-light text-sdg9-dark border border-sdg9-border">
+                                Presentation Prototype
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-500 font-medium">
+                            SDG 9: Industry, Innovation &amp; Infrastructure — Campus Hub
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Navigation Tabs + Primary Action -->
+                <div class="flex items-center gap-2 sm:gap-3 w-full md:w-auto justify-between md:justify-end">
+                    <nav class="flex bg-slate-100 p-1 rounded-xl border border-slate-200/80" aria-label="Primary Navigation">
+                        <button onclick="switchTab('feed')" id="nav-feed" class="flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-slate-900 shadow-sm">
+                            <i data-lucide="layers" class="w-4 h-4 text-sdg9"></i>
+                            <span>Issues &amp; Solutions</span>
+                        </button>
+                        <button onclick="switchTab('analytics')" id="nav-analytics" class="flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
+                            <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+                            <span>Impact Analytics</span>
+                        </button>
+                    </nav>
+
+                    <button onclick="openSubmitModal()" class="flex items-center gap-2 bg-sdg9 hover:bg-sdg9-dark active:scale-[0.98] text-white font-semibold text-sm px-4 py-2.5 rounded-xl shadow-md shadow-sdg9/25 transition-all cursor-pointer shrink-0">
+                        <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">Report &amp; Propose</span>
+                        <span class="sm:hidden">Submit</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Wrapper -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- SDG 9 Hero Impact Banner & Live Metrics -->
+        <section class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 rounded-2xl p-6 sm:p-8 text-white shadow-xl mb-8 relative overflow-hidden border border-slate-700/70">
+            <!-- Decorative Geometric SDG 9 Cubes SVG Background -->
+            <svg class="absolute right-0 top-0 h-full w-1/2 opacity-10 pointer-events-none" viewBox="0 0 400 300" fill="none">
+                <polygon points="280,40 340,75 340,145 280,180 220,145 220,75" stroke="#FD6925" stroke-width="4"/>
+                <polygon points="220,145 280,180 280,250 220,285 160,250 160,180" stroke="#FFFFFF" stroke-width="3"/>
+                <polygon points="340,145 400,180 400,250 340,285 280,250 280,180" stroke="#FD6925" stroke-width="3"/>
+            </svg>
+
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-7 space-y-2.5">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sdg9/20 border border-sdg9/40 text-orange-300 text-xs font-bold uppercase tracking-wider">
+                        <span class="w-2 h-2 rounded-full bg-sdg9 animate-pulse"></span>
+                        UN Sustainable Development Goal 9
+                    </div>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
+                        Building Resilient Campus Infrastructure &amp; Student-Led Innovation
+                    </h2>
+                    <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
+                        Empowering students to report campus bottlenecks—from unreliable Wi-Fi and outdated labs to transit delays—and crowdsource practical, scalable engineering &amp; digital solutions.
+                    </p>
+                </div>
+
+                <!-- Live Metric Cards -->
+                <div class="lg:col-span-5 grid grid-cols-3 gap-3 sm:gap-4">
+                    <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl p-3.5 sm:p-4 text-center">
+                        <div class="text-xs font-medium text-slate-300 uppercase tracking-wider mb-1">Issues Logged</div>
+                        <div id="metric-issues" class="font-display text-2xl sm:text-3xl font-extrabold text-white">0</div>
+                        <div class="text-[11px] text-orange-300 mt-1 font-medium">Campus-wide</div>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl p-3.5 sm:p-4 text-center">
+                        <div class="text-xs font-medium text-slate-300 uppercase tracking-wider mb-1">Solutions</div>
+                        <div id="metric-solutions" class="font-display text-2xl sm:text-3xl font-extrabold text-sdg9">0</div>
+                        <div class="text-[11px] text-slate-300 mt-1 font-medium">Student ideas</div>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl p-3.5 sm:p-4 text-center">
+                        <div class="text-xs font-medium text-slate-300 uppercase tracking-wider mb-1">In Action</div>
+                        <div id="metric-implemented" class="font-display text-2xl sm:text-3xl font-extrabold text-emerald-400">0</div>
+                        <div class="text-[11px] text-emerald-300 mt-1 font-medium">Active / Done</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 1: FEED & VOTING VIEW -->
+        <div id="view-feed" class="space-y-6">
+            
+            <!-- Filter & Search Controls Bar -->
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-4">
+                <div class="flex flex-col md:flex-row gap-3 justify-between">
+                    <!-- Search Input -->
+                    <div class="relative flex-1">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="search-input" oninput="renderFeed()" placeholder="Search campus issues, locations (e.g., Library, Shuttle), or student solutions..." 
+                            class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sdg9/30 focus:border-sdg9 transition-all">
+                    </div>
+
+                    <!-- Status & Sort Controls -->
+                    <div class="flex flex-wrap sm:flex-nowrap gap-2.5">
+                        <select id="status-filter" onchange="renderFeed()" class="px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-sdg9/30 focus:border-sdg9 cursor-pointer">
+                            <option value="ALL">All Statuses</option>
+                            <option value="Open">Open for Review</option>
+                            <option value="Under Review">Under Review</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Implemented">Implemented</option>
+                        </select>
+
+                        <select id="sort-filter" onchange="renderFeed()" class="px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-sdg9/30 focus:border-sdg9 cursor-pointer">
+                            <option value="votes">Sort: Most Supported</option>
+                            <option value="newest">Sort: Most Recent</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- SDG 9 Infrastructure Pillar Pills -->
+                <div class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar" id="category-pills">
+                    <button onclick="setCategoryFilter('ALL')" data-cat="ALL" class="cat-pill active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white transition-all whitespace-nowrap cursor-pointer">
+                        All SDG 9 Pillars
+                    </button>
+                    <button onclick="setCategoryFilter('Digital & Wi-Fi Infrastructure')" data-cat="Digital & Wi-Fi Infrastructure" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all whitespace-nowrap cursor-pointer">
+                        Digital &amp; Wi-Fi Infrastructure
+                    </button>
+                    <button onclick="setCategoryFilter('Labs & Innovation Hubs')" data-cat="Labs & Innovation Hubs" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all whitespace-nowrap cursor-pointer">
+                        Labs &amp; Innovation Hubs
+                    </button>
+                    <button onclick="setCategoryFilter('Campus Facilities & Mobility')" data-cat="Campus Facilities & Mobility" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all whitespace-nowrap cursor-pointer">
+                        Campus Facilities &amp; Mobility
+                    </button>
+                    <button onclick="setCategoryFilter('Academic Systems & Portals')" data-cat="Academic Systems & Portals" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all whitespace-nowrap cursor-pointer">
+                        Academic Systems &amp; Portals
+                    </button>
+                    <button onclick="setCategoryFilter('Sustainability & Energy')" data-cat="Sustainability & Energy" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all whitespace-nowrap cursor-pointer">
+                        Sustainability &amp; Energy
+                    </button>
+                </div>
+            </div>
+
+            <!-- Presenter Tip Banner -->
+            <div class="flex items-center justify-between bg-sdg9-light/80 border border-sdg9-border rounded-xl px-4 py-2.5 text-xs sm:text-sm text-slate-700">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="presentation" class="w-4 h-4 text-sdg9 shrink-0"></i>
+                    <span><strong>Live Demo Tip:</strong> Upvote student solutions, add alternative proposals inside any card, or cycle status badges live during your presentation.</span>
+                </div>
+                <span id="results-count" class="font-semibold text-sdg9-dark whitespace-nowrap ml-2">Showing 5 issues</span>
+            </div>
+
+            <!-- Feed Cards Container -->
+            <div id="issues-feed" class="grid grid-cols-1 gap-6">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+
+        <!-- VIEW 2: ANALYTICS & PRESENTATION DASHBOARD -->
+        <div id="view-analytics" class="hidden space-y-6 animate-slide-up">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- Chart 1: Issues Breakdown by SDG 9 Pillar -->
+                <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h3 class="font-display font-bold text-lg text-slate-900">Campus Challenges by SDG 9 Pillar</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">Distribution of student-reported infrastructure &amp; innovation gaps</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-sdg9-light text-sdg9-dark text-xs font-bold">Live Data</span>
+                    </div>
+                    <div id="category-chart" class="space-y-4">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+
+                <!-- Chart 2: Implementation Pipeline & SDG 9 Target Alignment -->
+                <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-display font-bold text-lg text-slate-900">Resolution Pipeline</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Lifecycle tracking from student report to campus deployment</p>
+                        
+                        <div id="status-breakdown" class="grid grid-cols-2 gap-3 mt-5">
+                            <!-- Rendered dynamically -->
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-5 border-t border-slate-100">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">UN SDG 9 Targets Addressed</h4>
+                        <div class="space-y-2.5 text-xs">
+                            <div class="flex items-start gap-2.5 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+                                <span class="font-bold text-sdg9 bg-sdg9-light px-2 py-0.5 rounded">9.1</span>
+                                <span class="text-slate-600">Develop quality, reliable, sustainable &amp; resilient campus infrastructure.</span>
+                            </div>
+                            <div class="flex items-start gap-2.5 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+                                <span class="font-bold text-sdg9 bg-sdg9-light px-2 py-0.5 rounded">9.5</span>
+                                <span class="text-slate-600">Enhance scientific research &amp; upgrade technological capabilities in university labs.</span>
+                            </div>
+                            <div class="flex items-start gap-2.5 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+                                <span class="font-bold text-sdg9 bg-sdg9-light px-2 py-0.5 rounded">9.c</span>
+                                <span class="text-slate-600">Significantly increase universal access to high-speed ICT &amp; campus internet.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Top-Voted Student Innovations Leaderboard -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                    <div>
+                        <h3 class="font-display font-bold text-lg text-slate-900">Top-Voted Student Innovations (Priority Queue)</h3>
+                        <p class="text-xs text-slate-500">Highest student-endorsed solutions ready for University Administration review</p>
+                    </div>
+                    <button onclick="switchTab('feed')" class="text-xs font-semibold text-sdg9 hover:text-sdg9-dark flex items-center gap-1 cursor-pointer">
+                        <span>Manage statuses in Feed</span>
+                        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+                <div id="top-innovations-list" class="divide-y divide-slate-100">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-12 py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+            <div class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded bg-sdg9 text-white font-bold flex items-center justify-center text-[10px]">9</span>
+                <span class="font-semibold text-slate-700">UniSolve 9</span> — Student-Driven Campus Infrastructure &amp; Innovation Platform
+            </div>
+            <div>Aligned with UN Sustainable Development Goal 9 (Industry, Innovation &amp; Infrastructure)</div>
+        </div>
+    </footer>
+
+    <!-- MODAL: Submit New Problem & Proposed Solution -->
+    <div id="submit-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 animate-slide-up">
+            <!-- Modal Header -->
+            <div class="sticky top-0 bg-white px-6 py-4 border-b border-slate-100 flex items-center justify-between z-10">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-sdg9-light text-sdg9 flex items-center justify-center">
+                        <i data-lucide="lightbulb" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-lg text-slate-900">Report Campus Issue &amp; Propose Solution</h3>
+                        <p class="text-xs text-slate-500">Turn a daily campus challenge into an SDG 9 innovation proposal</p>
+                    </div>
+                </div>
+                <button onclick="closeSubmitModal()" class="p-2 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Modal Form -->
+            <form id="issue-form" onsubmit="handleFormSubmit(event)" class="p-6 space-y-5">
+                
+                <!-- Issue Title -->
+                <div>
+                    <label for="input-title" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                        Issue Headline <span class="text-sdg9">*</span>
+                    </label>
+                    <input type="text" id="input-title" required placeholder="e.g., Frequent Wi-Fi Dead Zones & Lack of Outlets in Science Reading Room"
+                        class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sdg9/30 focus:border-sdg9">
+                </div>
+
+                <!-- Category & Location Row -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="input-category" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                            SDG 9 Pillar <span class="text-sdg9">*</span>
+                        </label>
+                        <select id="input-category" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sdg9/30 focus:border-sdg9">
+                            <option value="Digital & Wi-Fi Infrastructure">Digital &amp; Wi-Fi Infrastructure</option>
+                            <option value="Labs & Innovation Hubs">Labs &amp; Innovation Hubs</option>
+                            <option value="Campus Facilities & Mobility">Campus Facilities &amp; Mobility</option>
+                            <option value="Academic Systems & Portals">Academic Systems &amp; Portals</option>
+                            <option value="Sustainability & Energy">Sustainability &amp; Energy</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="input-location" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                            Campus Location / Dept <span class="text-sdg9">*</span>
+                        </label>
+                        <input type="text" id="input-location" required placeholder="e.g., Main Library, Engineering Block, Hostels"
+                            class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sdg9/30 focus:border-sdg9">
+                    </div>
+                </div>
+
+                <!-- Problem Description -->
+                <div class="bg-rose-50/60 border border-rose-200/80 rounded-xl p-4">
+                    <label for="input-problem" class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-rose-800 mb-1.5">
+                        <i data-lucide="alert-circle" class="w-3.5 h-3.5 text-rose-600"></i>
+                        <span>The Problem (What is broken or lacking?) <span class="text-sdg9">*</span></span>
+                    </label>
+                    <textarea id="input-problem" rows="3" required placeholder="Describe how this infrastructure or system issue affects students' learning, research, or mobility..."
+                        class="w-full px-3.5 py-2.5 bg-white border border-rose-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-400"></textarea>
+                </div>
+
+                <!-- Proposed Innovative Solution -->
+                <div class="bg-emerald-50/60 border border-emerald-200/80 rounded-xl p-4">
+                    <label for="input-solution" class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1.5">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-emerald-600"></i>
+                        <span>Suggested Solution / Innovation <span class="text-sdg9">*</span></span>
+                    </label>
+                    <textarea id="input-solution" rows="3" required placeholder="Propose a practical tech, engineering, or policy solution students/faculty can build or deploy..."
+                        class="w-full px-3.5 py-2.5 bg-white border border-emerald-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-400"></textarea>
+                </div>
+
+                <!-- Author & Anonymous Toggle -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+                    <div class="flex-1">
+                        <label for="input-author" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+                            Your Name &amp; Program (Optional)
+                        </label>
+                        <input type="text" id="input-author" placeholder="e.g., Ama Mensah (BSc Computer Science)"
+                            class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sdg9/30 focus:border-sdg9">
+                    </div>
+                    <label class="inline-flex items-center gap-2 cursor-pointer sm:mt-5 select-none">
+                        <input type="checkbox" id="input-anonymous" onchange="toggleAnonymousInput()" class="w-4 h-4 rounded text-sdg9 focus:ring-sdg9 border-slate-300">
+                        <span class="text-xs font-semibold text-slate-600">Post Anonymously</span>
+                    </label>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="flex items-center justify-end gap-3 pt-4 border-t border-slate-100">
+                    <button type="button" onclick="closeSubmitModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer">
+                        Cancel
+                    </button>
+                    <button type="submit" class="flex items-center gap-2 bg-sdg9 hover:bg-sdg9-dark text-white font-semibold text-sm px-5 py-2.5 rounded-xl shadow-md shadow-sdg9/25 transition-all cursor-pointer">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                        <span>Publish to Campus Hub</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // INITIAL SAMPLE DATA (Realistic University SDG 9 Scenarios)
+        // ==========================================
+        let campusIssues = [
+            {
+                id: 101,
+                title: "Main Library Wi-Fi Dropouts & Severe Shortage of Charging Outlets",
+                category: "Digital & Wi-Fi Infrastructure",
+                location: "Central Library (Floors 2 & 3)",
+                problem: "During peak exam revision hours, Eduroam routers disconnect every 15 minutes due to bandwidth congestion, and fewer than 20% of study desks have working power sockets for laptops.",
+                solutions: [
+                    {
+                        author: "Kwame Boateng (Computer Engineering, L300)",
+                        text: "Install Wi-Fi 6 mesh access points with load-balancing firmware and retrofit study tables with modular solar-backed USB-C PD charging strips built by Engineering students.",
+                        isPrimary: true
+                    },
+                    {
+                        author: "Abena Osei (Electrical Engineering)",
+                        text: "Add a live occupancy & router-health heatmap on the student mobile portal so students can find uncongested quiet zones.",
+                        isPrimary: false
+                    }
+                ],
+                author: "Kwame Boateng (Computer Engineering)",
+                status: "In Progress",
+                votes: 142,
+                userVoted: true,
+                timestamp: "2 days ago"
+            },
+            {
+                id: 102,
+                title: "Outdated Engineering Lab Equipment & Manual Paper Booking Logbooks",
+                category: "Labs & Innovation Hubs",
+                location: "Faculty of Engineering — Mechatronics Lab",
+                problem: "Students waste hours queuing outside labs because oscilloscopes and 3D printers are tracked on paper sheets. Broken sensors also go unreported for weeks, stalling final-year capstone prototypes.",
+                solutions: [
+                    {
+                        author: "David Mensah (Mechanical Engineering, L400)",
+                        text: "Deploy an QR-code Lab Inventory & Smart Booking Web App with NFC check-in, paired with an IoT fault-reporting button on every workstation.",
+                        isPrimary: true
+                    }
+                ],
+                author: "David Mensah (Mechanical Engineering)",
+                status: "Under Review",
+                votes: 118,
+                userVoted: false,
+                timestamp: "4 days ago"
+            },
+            {
+                id: 103,
+                title: "Unpredictable Campus Shuttle Arrival Times & Overcrowding at Peak Lectures",
+                category: "Campus Facilities & Mobility",
+                location: "North Hostel Shuttle Terminal & Science Gate",
+                problem: "Students frequently miss 8:00 AM lectures due to zero visibility into shuttle locations, leading to dangerous overcrowding at bus stops and long wait times under harsh weather.",
+                solutions: [
+                    {
+                        author: "Fatima Alhassan (Information Technology, L300)",
+                        text: "Equip campus shuttles with low-cost ESP32 GPS transmitters broadcasting live coordinates and seat-capacity estimates to a lightweight Campus Transit PWA.",
+                        isPrimary: true
+                    },
+                    {
+                        author: "Samuel Tetteh (Civil Engineering)",
+                        text: "Install shaded solar-powered e-ink arrival boards at the 4 busiest shuttle stops for students without mobile data.",
+                        isPrimary: false
+                    }
+                ],
+                author: "Fatima Alhassan (Information Technology)",
+                status: "Implemented",
+                votes: 189,
+                userVoted: false,
+                timestamp: "1 week ago"
+            },
+            {
+                id: 104,
+                title: "Paper-Based Graduation & Hostel Clearance Bottlenecks Across 6 Offices",
+                category: "Academic Systems & Portals",
+                location: "Registry, Finance & Hall Administration",
+                problem: "Students have to physically walk across campus collecting 6 wet-ink stamps for semester registration and final clearance, creating multi-day queues every semester.",
+                solutions: [
+                    {
+                        author: "Anonymous Student",
+                        text: "Build a unified Digital Clearance Workflow inside the existing Student Portal with automated departmental approvals and verifiable QR clearance certificates.",
+                        isPrimary: true
+                    }
+                ],
+                author: "Anonymous Student",
+                status: "Open",
+                votes: 96,
+                userVoted: false,
+                timestamp: "5 hours ago"
+            },
+            {
+                id: 105,
+                title: "Frequent Lecture Hall Power Cuts Disrupting Evening Practicals",
+                category: "Sustainability & Energy",
+                location: "Science Complex Lecture Theatres (LT1–LT4)",
+                problem: "Grid fluctuations cause projectors and lab desktops to shut down mid-lecture, corrupting student lab work and cutting evening study sessions short.",
+                solutions: [
+                    {
+                        author: "Grace Asante (Renewable Energy Engineering)",
+                        text: "Install rooftop hybrid solar microgrids with lithium-iron-phosphate (LiFePO4) battery backup dedicated to lecture hall AV systems and computer labs.",
+                        isPrimary: true
+                    }
+                ],
+                author: "Grace Asante (Renewable Energy Engineering)",
+                status: "Under Review",
+                votes: 134,
+                userVoted: false,
+                timestamp: "3 days ago"
+            }
+        ];
+
+        // State Variables
+        let activeCategory = 'ALL';
+        let expandedCards = new Set([101]); // Keep first card expanded initially for presentation clarity
+
+        // Status Lifecycle Configuration
+        const STATUS_FLOW = ["Open", "Under Review", "In Progress", "Implemented"];
+        const STATUS_STYLES = {
+            "Open": {
+                badge: "bg-slate-100 text-slate-700 border-slate-300",
+                dot: "bg-slate-500"
+            },
+            "Under Review": {
+                badge: "bg-amber-50 text-amber-800 border-amber-300",
+                dot: "bg-amber-500"
+            },
+            "In Progress": {
+                badge: "bg-sdg9-light text-sdg9-dark border-sdg9-border",
+                dot: "bg-sdg9"
+            },
+            "Implemented": {
+                badge: "bg-emerald-50 text-emerald-800 border-emerald-300",
+                dot: "bg-emerald-500"
+            }
+        };
+
+        // ==========================================
+        // NAVIGATION & VIEW SWITCHING
+        // ==========================================
+        function switchTab(tabName) {
+            const feedView = document.getElementById('view-feed');
+            const analyticsView = document.getElementById('view-analytics');
+            const navFeed = document.getElementById('nav-feed');
+            const navAnalytics = document.getElementById('nav-analytics');
+
+            if (tabName === 'feed') {
+                feedView.classList.remove('hidden');
+                analyticsView.classList.add('hidden');
+                navFeed.className = "flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-slate-900 shadow-sm";
+                navAnalytics.className = "flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-slate-900";
+                renderFeed();
+            } else {
+                feedView.classList.add('hidden');
+                analyticsView.classList.remove('hidden');
+                navAnalytics.className = "flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-slate-900 shadow-sm";
+                navFeed.className = "flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-slate-900";
+                renderAnalytics();
+            }
+            lucide.createIcons();
+        }
+
+        // ==========================================
+        // FILTERING & RENDERING FEED
+        // ==========================================
+        function setCategoryFilter(category) {
+            activeCategory = category;
+            document.querySelectorAll('.cat-pill').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.className = "cat-pill active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white transition-all whitespace-nowrap cursor-pointer";
+                } else {
+                    btn.className = "cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all whitespace-nowrap cursor-pointer";
+                }
+            });
+            renderFeed();
+        }
+
+        function updateMetrics() {
+            const totalIssues = campusIssues.length;
+            const totalSolutions = campusIssues.reduce((acc, item) => acc + item.solutions.length, 0);
+            const activeOrDone = campusIssues.filter(i => i.status === 'In Progress' || i.status === 'Implemented').length;
+
+            document.getElementById('metric-issues').textContent = totalIssues;
+            document.getElementById('metric-solutions').textContent = totalSolutions;
+            document.getElementById('metric-implemented').textContent = activeOrDone;
+        }
+
+        function renderFeed() {
+            const searchQuery = document.getElementById('search-input').value.toLowerCase().trim();
+            const statusFilter = document.getElementById('status-filter').value;
+            const sortFilter = document.getElementById('sort-filter').value;
+            const feedContainer = document.getElementById('issues-feed');
+
+            // Filter issues
+            let filtered = campusIssues.filter(issue => {
+                const matchesCat = activeCategory === 'ALL' || issue.category === activeCategory;
+                const matchesStatus = statusFilter === 'ALL' || issue.status === statusFilter;
+                const matchesSearch = !searchQuery || 
+                    issue.title.toLowerCase().includes(searchQuery) ||
+                    issue.problem.toLowerCase().includes(searchQuery) ||
+                    issue.location.toLowerCase().includes(searchQuery) ||
+                    issue.solutions.some(s => s.text.toLowerCase().includes(searchQuery));
+                return matchesCat && matchesStatus && matchesSearch;
+            });
+
+            // Sort issues
+            if (sortFilter === 'votes') {
+                filtered.sort((a, b) => b.votes - a.votes);
+            } else {
+                filtered.sort((a, b) => b.id - a.id);
+            }
+
+            document.getElementById('results-count').textContent = `Showing ${filtered.length} ${filtered.length === 1 ? 'issue' : 'issues'}`;
+
+            if (filtered.length === 0) {
+                feedContainer.innerHTML = `
+                    <div class="bg-white rounded-2xl p-12 text-center border border-slate-200">
+                        <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="search-x" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-slate-900">No matching campus issues found</h3>
+                        <p class="text-sm text-slate-500 mt-1 max-w-md mx-auto">Try clearing your filters or submit a new campus infrastructure issue and proposed solution.</p>
+                        <button onclick="resetFilters()" class="mt-4 px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition-colors cursor-pointer">
+                            Reset All Filters
+                        </button>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            feedContainer.innerHTML = filtered.map(issue => {
+                const statusStyle = STATUS_STYLES[issue.status] || STATUS_STYLES["Open"];
+                const primarySolution = issue.solutions[0];
+                const extraSolutions = issue.solutions.slice(1);
+                const isExpanded = expandedCards.has(issue.id);
+
+                return `
+                <article class="bg-white rounded-2xl border border-slate-200 shadow-sm card-hover overflow-hidden animate-slide-up">
+                    <!-- Card Top Metadata Strip -->
+                    <div class="px-5 sm:px-6 pt-5 pb-3 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold bg-sdg9-light text-sdg9-dark border border-sdg9-border">
+                                <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
+                                ${escapeHTML(issue.category)}
+                            </span>
+                            <span class="inline-flex items-center gap-1 text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-slate-400"></i>
+                                ${escapeHTML(issue.location)}
+                            </span>
+                        </div>
+
+                        <!-- Interactive Status Pill (Click to cycle status during presentation) -->
+                        <button onclick="cycleStatus(${issue.id})" title="Click to advance status during live demo" 
+                            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border ${statusStyle.badge} hover:opacity-85 transition-all cursor-pointer">
+                            <span class="w-2 h-2 rounded-full ${statusStyle.dot}"></span>
+                            <span>${escapeHTML(issue.status)}</span>
+                            <i data-lucide="refresh-cw" class="w-3 h-3 ml-0.5 opacity-60"></i>
+                        </button>
+                    </div>
+
+                    <!-- Card Main Body: Problem vs. Suggested Solution -->
+                    <div class="p-5 sm:p-6">
+                        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-5">
+                            <div>
+                                <h3 class="font-display font-bold text-lg sm:text-xl text-slate-900 leading-snug">
+                                    ${escapeHTML(issue.title)}
+                                </h3>
+                                <p class="text-xs text-slate-500 mt-1">
+                                    Reported by <span class="font-semibold text-slate-700">${escapeHTML(issue.author)}</span> • ${escapeHTML(issue.timestamp)}
+                                </p>
+                            </div>
+
+                            <!-- Support / Upvote Button -->
+                            <button onclick="toggleVote(${issue.id})" 
+                                class="flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-sm transition-all shrink-0 cursor-pointer border ${
+                                    issue.userVoted 
+                                    ? 'bg-sdg9 text-white border-sdg9 shadow-md shadow-sdg9/25' 
+                                    : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-sdg9 hover:text-sdg9'
+                                }">
+                                <i data-lucide="thumbs-up" class="w-4 h-4 ${issue.userVoted ? 'fill-white' : ''}"></i>
+                                <span>Support</span>
+                                <span class="px-2 py-0.5 rounded-md text-xs ${issue.userVoted ? 'bg-white/20 text-white' : 'bg-slate-200/80 text-slate-800'}">
+                                    ${issue.votes}
+                                </span>
+                            </button>
+                        </div>
+
+                        <!-- Two-Column Problem & Primary Solution Split -->
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                            <!-- The Problem Box -->
+                            <div class="bg-rose-50/50 border border-rose-200/70 rounded-xl p-4 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-rose-700 mb-2">
+                                        <i data-lucide="alert-triangle" class="w-4 h-4 text-rose-600"></i>
+                                        <span>Campus Problem</span>
+                                    </div>
+                                    <p class="text-sm text-slate-700 leading-relaxed">
+                                        ${escapeHTML(issue.problem)}
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- The Suggested Solution Box -->
+                            <div class="bg-emerald-50/50 border border-emerald-200/80 rounded-xl p-4 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between gap-2 mb-2">
+                                        <div class="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-emerald-800">
+                                            <i data-lucide="lightbulb" class="w-4 h-4 text-emerald-600"></i>
+                                            <span>Proposed Student Innovation</span>
+                                        </div>
+                                        <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-100/80 px-2 py-0.5 rounded-md">
+                                            Primary Proposal
+                                        </span>
+                                    </div>
+                                    <p class="text-sm text-slate-800 font-medium leading-relaxed">
+                                        ${escapeHTML(primarySolution.text)}
+                                    </p>
+                                </div>
+                                <div class="mt-3 pt-2.5 border-t border-emerald-200/60 text-[11px] text-emerald-800 font-medium flex items-center gap-1.5">
+                                    <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
+                                    <span>Proposed by ${escapeHTML(primarySolution.author)}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Expandable Co-Creation / Alternative Solutions Drawer -->
+                        <div class="mt-4 pt-3 border-t border-slate-100">
+                            <div class="flex items-center justify-between">
+                                <button onclick="toggleExpand(${issue.id})" class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-sdg9 transition-colors cursor-pointer">
+                                    <i data-lucide="${isExpanded ? 'chevron-up' : 'message-square-plus'}" class="w-4 h-4 text-sdg9"></i>
+                                    <span>
+                                        ${extraSolutions.length > 0 
+                                            ? `${extraSolutions.length} Alternative Student Solution${extraSolutions.length > 1 ? 's' : ''} — Add Yours` 
+                                            : 'Collaborate: Suggest Another Solution'}
+                                    </span>
+                                </button>
+                                <span class="text-[11px] text-slate-400">SDG 9 Co-Creation Thread</span>
+                            </div>
+
+                            ${isExpanded ? `
+                                <div class="mt-3 space-y-3 bg-slate-50 rounded-xl p-4 border border-slate-200/80">
+                                    ${extraSolutions.length > 0 ? `
+                                        <div class="space-y-2.5">
+                                            ${extraSolutions.map((sol, idx) => `
+                                                <div class="bg-white p-3 rounded-xl border border-slate-200/80 shadow-2xs">
+                                                    <div class="flex items-center justify-between text-[11px] text-slate-500 mb-1">
+                                                        <span class="font-bold text-slate-700 flex items-center gap-1">
+                                                            <i data-lucide="sparkles" class="w-3 h-3 text-sdg9"></i>
+                                                            ${escapeHTML(sol.author)}
+                                                        </span>
+                                                        <span class="bg-slate-100 px-2 py-0.5 rounded font-medium">Co-Solution #${idx + 2}</span>
+                                                    </div>
+                                                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${escapeHTML(sol.text)}</p>
+                                                </div>
+                                            `).join('')}
+                                        </div>
+                                    ` : ''}
+
+                                    <!-- Add Alternative Solution Form -->
+                                    <form onsubmit="addAlternativeSolution(event, ${issue.id})" class="flex flex-col sm:flex-row gap-2">
+                                        <input type="text" id="alt-author-${issue.id}" placeholder="Your name (optional)" 
+                                            class="sm:w-48 px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-sdg9">
+                                        <input type="text" id="alt-text-${issue.id}" required placeholder="Propose an additional engineering, policy, or software fix..." 
+                                            class="flex-1 px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-sdg9">
+                                        <button type="submit" class="px-4 py-2 bg-slate-900 hover:bg-sdg9 text-white text-xs font-semibold rounded-xl transition-colors whitespace-nowrap cursor-pointer">
+                                            Add Solution
+                                        </button>
+                                    </form>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                </article>
+                `;
+            }).join('');
+
+            updateMetrics();
+            lucide.createIcons();
+        }
+
+        // ==========================================
+        // ANALYTICS VIEW RENDERING
+        // ==========================================
+        function renderAnalytics() {
+            updateMetrics();
+
+            const categories = [
+                "Digital & Wi-Fi Infrastructure",
+                "Labs & Innovation Hubs",
+                "Campus Facilities & Mobility",
+                "Academic Systems & Portals",
+                "Sustainability & Energy"
+            ];
+
+            const total = campusIssues.length || 1;
+            const categoryChart = document.getElementById('category-chart');
+
+            categoryChart.innerHTML = categories.map(cat => {
+                const count = campusIssues.filter(i => i.category === cat).length;
+                const pct = Math.round((count / total) * 100);
+                return `
+                    <div>
+                        <div class="flex justify-between text-xs font-semibold mb-1.5">
+                            <span class="text-slate-700">${cat}</span>
+                            <span class="text-slate-900">${count} ${count === 1 ? 'issue' : 'issues'} (${pct}%)</span>
+                        </div>
+                        <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-sdg9 rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Status Breakdown Grid
+            const statusBreakdown = document.getElementById('status-breakdown');
+            statusBreakdown.innerHTML = STATUS_FLOW.map(st => {
+                const count = campusIssues.filter(i => i.status === st).length;
+                const style = STATUS_STYLES[st];
+                return `
+                    <div class="p-3.5 rounded-xl border ${style.badge} flex flex-col justify-between">
+                        <div class="flex items-center gap-1.5 text-xs font-bold">
+                            <span class="w-2 h-2 rounded-full ${style.dot}"></span>
+                            <span>${st}</span>
+                        </div>
+                        <div class="font-display text-2xl font-extrabold mt-2">${count}</div>
+                    </div>
+                `;
+            }).join('');
+
+            // Top Voted Innovations
+            const sortedByVotes = [...campusIssues].sort((a, b) => b.votes - a.votes).slice(0, 4);
+            const topInnovationsList = document.getElementById('top-innovations-list');
+
+            topInnovationsList.innerHTML = sortedByVotes.map((item, index) => {
+                const style = STATUS_STYLES[item.status];
+                return `
+                    <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex items-start gap-3">
+                            <div class="w-7 h-7 rounded-lg bg-slate-900 text-white font-display font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                                #${index + 1}
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm text-slate-900">${escapeHTML(item.title)}</h4>
+                                <p class="text-xs text-slate-500 mt-0.5 line-clamp-1">
+                                    <span class="font-semibold text-emerald-700">Solution:</span> ${escapeHTML(item.solutions[0].text)}
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 self-end sm:self-center shrink-0">
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold border ${style.badge}">
+                                ${item.status}
+                            </span>
+                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-sdg9-light text-sdg9-dark text-xs font-extrabold">
+                                <i data-lucide="thumbs-up" class="w-3.5 h-3.5"></i>
+                                ${item.votes}
+                            </span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // ==========================================
+        // INTERACTIVE ACTIONS (VOTE, STATUS, COLLABORATE)
+        // ==========================================
+        function toggleVote(id) {
+            const item = campusIssues.find(i => i.id === id);
+            if (!item) return;
+
+            item.userVoted = !item.userVoted;
+            item.votes += item.userVoted ? 1 : -1;
+
+            renderFeed();
+            if (item.userVoted) {
+                showToast("Vote recorded! Student priority updated.");
+            }
+        }
+
+        function cycleStatus(id) {
+            const item = campusIssues.find(i => i.id === id);
+            if (!item) return;
+
+            const currentIndex = STATUS_FLOW.indexOf(item.status);
+            const nextIndex = (currentIndex + 1) % STATUS_FLOW.length;
+            item.status = STATUS_FLOW[nextIndex];
+
+            renderFeed();
+            showToast(`Status updated to "${item.status}"`);
+        }
+
+        function toggleExpand(id) {
+            if (expandedCards.has(id)) {
+                expandedCards.delete(id);
+            } else {
+                expandedCards.add(id);
+            }
+            renderFeed();
+        }
+
+        function addAlternativeSolution(event, id) {
+            event.preventDefault();
+            const textInput = document.getElementById(`alt-text-${id}`);
+            const authorInput = document.getElementById(`alt-author-${id}`);
+            const text = textInput.value.trim();
+            if (!text) return;
+
+            const author = authorInput.value.trim() || "Student Collaborator";
+            const item = campusIssues.find(i => i.id === id);
+            if (item) {
+                item.solutions.push({
+                    author: author,
+                    text: text,
+                    isPrimary: false
+                });
+                expandedCards.add(id);
+                renderFeed();
+                showToast("Alternative solution added to thread!");
+            }
+        }
+
+        function resetFilters() {
+            document.getElementById('search-input').value = '';
+            document.getElementById('status-filter').value = 'ALL';
+            setCategoryFilter('ALL');
+        }
+
+        // ==========================================
+        // SUBMIT MODAL LOGIC
+        // ==========================================
+        function openSubmitModal() {
+            const modal = document.getElementById('submit-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeSubmitModal() {
+            const modal = document.getElementById('submit-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function toggleAnonymousInput() {
+            const isAnon = document.getElementById('input-anonymous').checked;
+            const authorField = document.getElementById('input-author');
+            if (isAnon) {
+                authorField.value = '';
+                authorField.disabled = true;
+                authorField.placeholder = 'Posting as Anonymous Student';
+            } else {
+                authorField.disabled = false;
+                authorField.placeholder = 'e.g., Ama Mensah (BSc Computer Science)';
+            }
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+
+            const title = document.getElementById('input-title').value.trim();
+            const category = document.getElementById('input-category').value;
+            const location = document.getElementById('input-location').value.trim();
+            const problem = document.getElementById('input-problem').value.trim();
+            const solution = document.getElementById('input-solution').value.trim();
+            const isAnon = document.getElementById('input-anonymous').checked;
+            const rawAuthor = document.getElementById('input-author').value.trim();
+            const author = isAnon || !rawAuthor ? "Anonymous Student" : rawAuthor;
+
+            const newEntry = {
+                id: Date.now(),
+                title,
+                category,
+                location,
+                problem,
+                solutions: [
+                    {
+                        author,
+                        text: solution,
+                        isPrimary: true
+                    }
+                ],
+                author,
+                status: "Open",
+                votes: 1,
+                userVoted: true,
+                timestamp: "Just now"
+            };
+
+            campusIssues.unshift(newEntry);
+            expandedCards.add(newEntry.id);
+
+            // Reset form & switch to newest sort so presenter immediately sees their new entry at the top
+            document.getElementById('issue-form').reset();
+            toggleAnonymousInput();
+            closeSubmitModal();
+
+            document.getElementById('sort-filter').value = 'newest';
+            switchTab('feed');
+            showToast("Published! Your SDG 9 proposal is now live.");
+        }
+
+        // ==========================================
+        // UTILITIES (XSS Escaping & Non-Blocking Toast)
+        // ==========================================
+        function escapeHTML(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = "bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg border border-slate-700 flex items-center gap-2 animate-slide-up";
+            toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-sdg9"></span><span>${escapeHTML(message)}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 2600);
+        }
+
+        // Close modal when clicking backdrop
+        document.getElementById('submit-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeSubmitModal();
+            }
+        });
+
+        // Initial App Render
+        window.addEventListener('DOMContentLoaded', () => {
+            renderFeed();
+        });
+    </script>
+</body>
+</html>
